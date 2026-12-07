@@ -120,12 +120,12 @@ a { color: var(--on-accent); }
 <div id="map"></div>
 <h1 class="title">Querétaro field map</h1>
 <ul class="legend">
-  <li><span class="sw zone"></span>Avoid, esp. on foot</li>
-  <li><span class="sw spot"></span>Extra care</li>
+  <li><span class="sw zone"></span>Avoid, esp. walking</li>
+  <li><span class="sw spot"></span>Be careful</li>
   <li><span class="sw ok"></span>Generally fine</li>
   <li><span class="sw mine"></span>Your places</li>
 </ul>
-<button class="locate" type="button">Show me</button>
+<button class="locate" type="button">My location</button>
 
 <section class="sheet" aria-label="Getting around and emergency numbers">
   <button class="sheet-toggle" type="button" aria-expanded="false">Numbers &amp; ground rules <span class="chev" aria-hidden="true">▴</span></button>
@@ -138,28 +138,28 @@ a { color: var(--on-accent); }
       <li><a href="tel:089"><strong>089</strong><span>Anonymous report</span></a></li>
     </ul>
 
-    <h3>Leaving the airport</h3>
+    <h3>Getting out of the airport</h3>
     <ul>
-      <li>Buy an authorized taxi ticket at the booth in arrivals and trust the booth price (recent reports: MX$350–600). Ignore anyone offering rides in the hall.</li>
-      <li>Uber and DiDi are allowed but pick up at a marked zone, not the curb. The airport is isolated, so matching can be slow. The hotel is 35–50 min away.</li>
+      <li>Easiest is the official taxi booth inside arrivals. You pay there up front, somewhere around MX$350–600, so go with whatever the booth says. If someone in the hall walks up offering a ride, just keep walking.</li>
+      <li>Uber and DiDi work too, but they pick up at a marked spot, not right at the doors, and since the airport's out in the middle of nowhere a car can take a bit. Hotel's about 35–50 min away.</li>
     </ul>
 
     <h3>Getting around</h3>
     <ul>
-      <li>Use Uber or DiDi; don't hail taxis on the street. Skip city buses: robbery on public transport jumped 140% in the first half of 2026.</li>
-      <li>Parque PyME has 24/7 security inside, but the bus stop out on the highway is unlit. Book a ride to the gate both ways and wait inside, not at the roadside.</li>
-      <li>No intercity driving after dark (State Dept rule for all of Mexico). Day trips, e.g. San Miguel, in daylight only.</li>
+      <li>Uber or DiDi everywhere, don't flag taxis off the street. I'd skip the city buses, robberies on them went way up this year.</li>
+      <li>The PyME park is fine inside (guards, gated), but the bus stop out on the highway has no lights. Get a ride right to the gate both ways and wait inside for it.</li>
+      <li>If you do a day trip somewhere like San Miguel, be back before dark. The State Dept says no driving between cities at night anywhere in Mexico.</li>
     </ul>
 
     <h3>At night</h3>
     <ul>
-      <li>The Centro is lively and fine to walk in the evening. The common risk is phone snatching, so keep it in hand near the curb, not on a café table.</li>
-      <li>Don't cut across the Alameda (the big park between the hotel and the Centro) late. Go around it or ride.</li>
+      <li>The Centro is busy and totally fine for dinner and walking around. The thing that actually happens there is phone grabs, so don't leave yours on the table or wave it around by the curb.</li>
+      <li>Late at night, go around the Alameda (the big park between the hotel and the Centro) instead of through it, or just grab a car.</li>
     </ul>
 
-    <h3>For perspective</h3>
-    <p>Querétaro is one of Mexico's safer cities. The US advisory for the state is Level 2, the same as Mexico as a whole. Robbery of pedestrians in the city fell 37% in the first half of 2026. The red zones are working-class neighborhoods north and northwest of downtown with resident reports of street robbery. There's no reason she'd end up there.</p>
-    <p class="fine">Zones are drawn by hand around neighborhoods named in 2025–26 local news; there's no official neighborhood-level crime data. Tap any shape for sources. Compiled December 2026.</p>
+    <h3>Big picture</h3>
+    <p>Querétaro is one of the safest cities in Mexico. The US rates the state Level 2, same as Mexico overall, and street robberies in the city dropped 37% in the first half of this year. The red areas are a couple of neighborhoods north of downtown where locals have been complaining about muggings.</p>
+    <p class="fine">I drew the zones by hand around the neighborhoods that keep showing up in 2025–26 local news. There's no official crime data at that level. Tap any shape to see where it came from.</p>
   </div>
 </section>
 
@@ -170,7 +170,7 @@ const AREAS = [
   {
     kind: "zone", name: "Northwest: Satélite, Loma Bonita, Revolución, 10 de Abril",
     when: "Day and night; worse after dark",
-    why: "Residents report violent street robbery and phones taken by force, 3–4 a week around Av. de la Luz × Av. de la Cascada, now also by day. 80 arrests in these colonias in Jan–Jun 2026.",
+    why: "Locals say there are 3–4 muggings a week around Av. de la Luz and Av. de la Cascada, mostly phones grabbed, and it's started happening in daytime too. Police made 80 arrests around here in the first half of 2026.",
     poly: [[20.636, -100.443], [20.636, -100.462], [20.646, -100.471], [20.660, -100.471], [20.660, -100.452], [20.650, -100.443]],
     src: [
       ["Noticias de Querétaro, Aug 2026", "https://noticiasdequeretaro.com.mx/2026/08/03/denuncian-violentos-robos-en-colonias-de-la-zona-norte-de-queretaro/"],
@@ -181,7 +181,7 @@ const AREAS = [
   {
     kind: "zone", name: "North: San Pedrito Peñuelas, Menchaca, San José el Alto",
     when: "Mainly at night",
-    why: "Residents call it a hot spot for robbery of pedestrians, car theft and night-time street fights; a fatal fight in May 2026. Armed robberies of convenience stores nearby in 2025.",
+    why: "Locals call it a problem area for muggings, car theft and fights at night. Someone died in a street fight here in May, and a few convenience stores got held up last year.",
     poly: [[20.630, -100.378], [20.630, -100.396], [20.638, -100.410], [20.650, -100.410], [20.662, -100.392], [20.660, -100.375], [20.645, -100.373]],
     src: [
       ["Noticias del Pueblito, May 2026", "https://noticiaselpueblito.com/rina-en-lomas-de-san-pedrito-penuelas-deja-un-hombre-sin-vida-vecinos-denuncian-creciente-inseguridad-en-la-zona-norte/"],
@@ -192,53 +192,53 @@ const AREAS = [
   {
     kind: "spot", name: "Alameda Hidalgo", center: [20.5879, -100.3879], r: 220,
     when: "Late at night",
-    why: "A big dark park between the hotel and the Centro. It has cameras and a help button since 2025, and no recent crime reports were found, but don't cross it alone late. Go around or ride.",
+    why: "Big park between the hotel and the Centro. Totally fine during the day, and it has cameras and a help button now. It gets dark at night though, so late I'd walk around it or take a car.",
     src: [["Publimetro, Dec 2025", "https://www.publimetro.com.mx/queretaro/2025/12/30/bajaron-9-delitos-en-queretaro-capital-durante-2025/"]],
   },
   {
     kind: "spot", name: "Bus terminal (TAQ)", center: [20.5777, -100.3590], r: 300,
     when: "Any time",
-    why: "No specific recent reports, but it's the hub for public transport, where robbery rose sharply in 2026. Use an app ride to and from it, and keep bags in front.",
+    why: "Nothing specific reported here, but it's the main bus hub and robberies on public transit went up a lot this year. Take an Uber to and from it and keep your bag in front.",
     src: [["Publimetro, Jul 2026", "https://www.publimetro.com.mx/queretaro/2026/07/24/se-disparan-extorsion-y-robo-a-transporte-publico-en-la-capital/"]],
   },
   {
     kind: "ok", name: "Centro Histórico", center: [20.5930, -100.3916], r: 700,
-    why: "Busy, touristy, good for dinner and walking in the evening. Watch for pickpockets and phone snatching in crowds.",
+    why: "Busy and touristy, good for dinner and walking around at night. Just watch your phone and bag in crowds.",
     src: [["Fiscalía, Jun 2026 (Centro robbery case)", "https://fiscaliageneralqro.gob.mx/portal/2026/06/30/en-prision-por-robo-en-el-centro-historico-de-queretaro/"]],
   },
-  { kind: "ok", name: "Centro Sur", center: [20.5691, -100.3655], r: 900, why: "Business and hotel district. Fine for an evening out." },
-  { kind: "ok", name: "Milenio III", center: [20.5943, -100.3501], r: 900, why: "Residential with shops and restaurants." },
-  { kind: "ok", name: "Álamos / Bernardo Quintana", center: [20.6065, -100.3800], r: 700, why: "Middle-class residential corridor with restaurants." },
+  { kind: "ok", name: "Centro Sur", center: [20.5691, -100.3655], r: 900, why: "Business and hotel area. Fine for going out at night." },
+  { kind: "ok", name: "Milenio III", center: [20.5943, -100.3501], r: 900, why: "Residential area with shops and restaurants." },
+  { kind: "ok", name: "Álamos / Bernardo Quintana", center: [20.6065, -100.3800], r: 700, why: "Nice residential area with restaurants." },
   {
-    kind: "ok", name: "El Refugio", why: "Newer residential district with malls and restaurants.",
+    kind: "ok", name: "El Refugio", why: "Newer neighborhood with malls and restaurants.",
     poly: [[20.6549, -100.3528], [20.6427, -100.3535], [20.6417, -100.3457], [20.6536, -100.3442]],
   },
   {
-    kind: "ok", name: "Juriquilla", why: "Upscale suburb north of the city. Restaurants, Antea mall nearby.",
+    kind: "ok", name: "Juriquilla", why: "Nice suburb north of the city with restaurants. Antea mall is nearby.",
     poly: [[20.7052, -100.4780], [20.6947, -100.4762], [20.6949, -100.4626], [20.6885, -100.4630], [20.6910, -100.4401], [20.7270, -100.4419], [20.7207, -100.4482], [20.7213, -100.4644], [20.7040, -100.4629], [20.7101, -100.4744]],
   },
-  { kind: "ok", name: "Antea mall", center: [20.6745, -100.4362], r: 400, why: "Large outdoor mall. Note it sits ~2 km north of the northwest red zone; ride in, don't walk south." },
+  { kind: "ok", name: "Antea mall", center: [20.6745, -100.4362], r: 400, why: "Big outdoor mall. It's about 2 km north of one of the red zones, so get a car there and back instead of walking south." },
 ];
 
 const PLACES = [
-  { name: "Hotel Mirage", note: "Av. Luis Pasteur Sur 277, col. Mercurio. About 15 min walk to the Centro, past the Alameda.", at: [20.5807687, -100.3832973] },
-  { name: "Parque Industrial PyME", note: "Carr. Estatal 431 Los Cues km 5.8, El Marqués. 20–30 min from the hotel. Security inside; the roadside bus stop is unlit, so ride to the gate.", at: [20.534886, -100.249126], far: true },
-  { name: "Airport (AIQ)", note: "Authorized taxi booth in arrivals; Uber/DiDi from the marked pickup zone.", at: [20.6217, -100.1965], dim: true, far: true },
+  { name: "Hotel Mirage", note: "Av. Luis Pasteur Sur 277, col. Mercurio. About a 15 min walk to the Centro, past the Alameda.", at: [20.5807687, -100.3832973] },
+  { name: "Parque Industrial PyME", note: "Carr. Estatal 431 Los Cues km 5.8, El Marqués. 20–30 min from the hotel. It's gated with guards, but the bus stop out on the road has no lights, so get dropped off and picked up at the gate.", at: [20.534886, -100.249126], far: true },
+  { name: "Airport (AIQ)", note: "Official taxi booth is inside arrivals. Uber/DiDi pick up at the marked zone, not the doors.", at: [20.6217, -100.1965], dim: true, far: true },
   // From her Google Maps list "QRO" (Alameda Hidalgo is drawn as an extra-care circle instead).
   { name: "Cafele Universidad", note: "Espresso bar. Av. Universidad Ote 180, Centro.", at: [20.6007521, -100.3822587] },
   { name: "V60 Coffee Lab", note: "Espresso bar. Andador Venustiano Carranza 6, Centro.", at: [20.5934481, -100.3886919] },
   { name: "Café Palma", note: "Café. C. Venustiano Carranza 30, Centro.", at: [20.5932173, -100.3872199] },
   { name: "Mono Café Fusión Oaxaca", note: "Breakfast. Av. Circunvalación 30, loc. 11, Jardines.", at: [20.5952385, -100.3811745] },
   { name: "Teodorica", note: "Restaurant. C. 5 de Mayo 128, La Cruz.", at: [20.5948922, -100.384987] },
-  { name: "Tacos Los Güeros", note: "Tacos. Av. Belén 509, Lomas de San Pedrito.", warn: "This one is inside the north caution zone. Go in daylight, take Uber/DiDi door to door, and don't walk around the area.", at: [20.6481523, -100.4026641] },
+  { name: "Tacos Los Güeros", note: "Tacos. Av. Belén 509, Lomas de San Pedrito.", warn: "Heads up, this one's inside the north red zone. Go during the day, Uber right to the door and back, and don't wander around the neighborhood.", at: [20.6481523, -100.4026641] },
   { name: "Mucal Museum Calendar", note: "Museum. C. Francisco I. Madero 91, Centro.", at: [20.5911809, -100.3957934] },
   { name: "Antojitos Tere", note: "Street food. C. Francisco I. Madero 98, Centro.", at: [20.5905283, -100.3980547] },
-  { name: "Mirador El Cimatario", note: "Lookout in El Cimatario National Park, south edge of the city.", warn: "Remote park road. Go in daylight with a ride arranged both ways (signal can be patchy), and don't hike trails alone.", at: [20.5301039, -100.359352] },
+  { name: "Mirador El Cimatario", note: "Lookout in El Cimatario National Park, south edge of the city.", warn: "It's up a remote park road. Go during the day, figure out your ride back before you go up since signal can be spotty, and don't do the trails alone.", at: [20.5301039, -100.359352] },
   { name: "Mirador de los Arcos", note: "Aqueduct lookout. Ejército Republicano 47, La Pastora.", at: [20.5929512, -100.3801502] },
   { name: "Jardín Zenea", note: "Main square. C. 16 de Septiembre, Centro.", at: [20.5930315, -100.3921082] },
   { name: "Museo de la Ciudad", note: "Museum. C. Vicente Guerrero Nte 27, Centro.", at: [20.5929791, -100.3957811] },
   { name: "Museo Regional de Querétaro", note: "Museum. Prol. Corregidora Sur 3, Centro.", at: [20.5925747, -100.3914309] },
-  { name: "Los Tacos de Basura", note: "Late-night tacos. Gonzalo Río Arronte 1, by the stadium, ~10 min walk from the hotel.", at: [20.5840055, -100.387422] },
+  { name: "Los Tacos de Basura", note: "Late-night tacos. Gonzalo Río Arronte 1, by the stadium, about 10 min walk from the hotel.", at: [20.5840055, -100.387422] },
   { name: "Cerro de las Campanas", note: "Hilltop park and monument by the university.", at: [20.5925345, -100.409095] },
   { name: "Acueducto", note: "The aqueduct arches. Calz. de los Arcos.", at: [20.5966383, -100.3724265] },
   { name: "Estadio Olímpico", note: "Stadium, next to the Alameda.", at: [20.585186, -100.3870655] },
@@ -255,7 +255,7 @@ L.tileLayer(`${esri}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
 L.tileLayer(`${esri}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxNativeZoom: 16, maxZoom: 18 }).addTo(map);
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const KIND = { zone: "Avoid, especially on foot", spot: "Extra care", ok: "Generally fine" };
+const KIND = { zone: "Avoid, especially walking", spot: "Be careful", ok: "Generally fine" };
 const STYLE = {
   zone: { color: "#cc4517", weight: 2, fillColor: "#cc4517", fillOpacity: 0.35 },
   spot: { color: "#cc4517", weight: 2, dashArray: "5 5", fillColor: "#cc4517", fillOpacity: 0.12 },
@@ -294,15 +294,15 @@ map.fitBounds(L.featureGroup(pins.filter((_, i) => !PLACES[i].far)).getBounds().
 const locBtn = document.querySelector(".locate");
 let me;
 locBtn.addEventListener("click", () => {
-  locBtn.textContent = "Finding you…";
+  locBtn.textContent = "Locating…";
   map.locate({ setView: true, maxZoom: 15, enableHighAccuracy: true });
 });
 map.on("locationfound", (e) => {
   me ??= L.marker(e.latlng, { icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [16, 16] }), zIndexOffset: 2000 }).addTo(map);
   me.setLatLng(e.latlng);
-  locBtn.textContent = "Show me";
+  locBtn.textContent = "My location";
 });
-map.on("locationerror", () => { locBtn.textContent = "Location blocked: allow it in settings"; });
+map.on("locationerror", () => { locBtn.textContent = "Location's blocked, turn it on in settings"; });
 
 const sheet = document.querySelector(".sheet");
 const toggle = document.querySelector(".sheet-toggle");
