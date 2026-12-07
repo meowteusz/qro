@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
 <title>Querétaro field map</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>:root {
   --bg: #0a0a0b;
@@ -17,11 +15,12 @@
   --accent: #cc4517;   /* caution */
   --on-accent: #fff3ec;
   --ok: #4e9a8a;       /* generally fine */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
-body { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font); -webkit-text-size-adjust: 100%; }
 #map { position: fixed; inset: 0; background: var(--bg); }
 a { color: var(--on-accent); }
 
@@ -38,6 +37,8 @@ a { color: var(--on-accent); }
   font-size: 14px; line-height: 1.7;
 }
 .legend li { display: flex; align-items: center; gap: 9px; }
+.legend .offline { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+.legend .offline[hidden] { display: none; }
 .sw { width: 14px; height: 10px; flex: none; box-sizing: border-box; }
 .sw.zone { background: rgba(204, 69, 23, 0.45); border: 2px solid var(--accent); }
 .sw.spot { border-radius: 50%; width: 12px; height: 12px; border: 2px dashed var(--accent); }
@@ -56,7 +57,7 @@ a { color: var(--on-accent); }
 .leaflet-marker-icon:focus-visible .pin { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--on-accent); }
 
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
-.leaflet-popup-content { margin: 0; font: 15px/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; width: min(300px, 78vw) !important; }
+.leaflet-popup-content { margin: 0; font: 15px/1.45 var(--font); width: min(300px, 78vw) !important; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--dim); top: 6px; right: 4px; font-size: 22px; }
 .pop { padding: 13px 15px 14px; border-top: 4px solid var(--accent); }
 .pop.ok { border-color: var(--ok); }
@@ -66,13 +67,14 @@ a { color: var(--on-accent); }
 .pop h2 { margin: 0 24px 2px 0; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.2; }
 .pop .kind { margin: 0 0 9px; color: var(--dim); font-size: 14px; }
 .pop p { margin: 0 0 8px; }
+.pop .gmaps { display: inline-block; margin-top: 10px; padding: 9px 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 .pop .src { margin: 0; font-size: 13px; color: var(--dim); }
 .pop .src a { color: var(--dim); }
 
 .locate {
   position: fixed; z-index: 500; left: 12px; bottom: calc(76px + var(--safe-bottom));
   min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
-  font: 600 15px "Atkinson Hyperlegible Next", system-ui, sans-serif; cursor: pointer;
+  font: 600 15px var(--font); cursor: pointer;
 }
 .locate:focus-visible, .sheet-toggle:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
 
@@ -86,7 +88,7 @@ a { color: var(--on-accent); }
 .sheet-toggle {
   display: flex; align-items: center; justify-content: space-between; width: 100%; height: 64px;
   padding: 0 16px; border: 0; background: none; color: var(--text); cursor: pointer;
-  font: 800 17px "Atkinson Hyperlegible Next", system-ui, sans-serif; text-align: left;
+  font: 800 17px var(--font); text-align: left;
 }
 .sheet-toggle .chev { color: var(--dim); font-size: 20px; transition: transform 0.25s ease; }
 .sheet.open .chev { transform: rotate(180deg); }
@@ -124,29 +126,24 @@ a { color: var(--on-accent); }
   <li><span class="sw spot"></span>Be careful</li>
   <li><span class="sw ok"></span>Generally fine</li>
   <li><span class="sw mine"></span>Your places</li>
+  <li class="offline" hidden></li>
 </ul>
 <button class="locate" type="button">My location</button>
 
-<section class="sheet" aria-label="Getting around and emergency numbers">
-  <button class="sheet-toggle" type="button" aria-expanded="false">Numbers &amp; ground rules <span class="chev" aria-hidden="true">▴</span></button>
+<section class="sheet" aria-label="Important numbers and info">
+  <button class="sheet-toggle" type="button" aria-expanded="false">Important numbers &amp; info <span class="chev" aria-hidden="true">▴</span></button>
   <div class="sheet-body">
     <ul class="calls">
       <li><a class="sos" href="tel:911"><strong>911</strong><span>Police, ambulance, fire</span></a></li>
       <li><a href="tel:+524422164757"><strong>Tel-Mujer</strong><span>24/7 help for women<br>442 216 4757</span></a></li>
       <li><a href="tel:+525525792000"><strong>US Embassy</strong><span>24/7, covers Querétaro<br>+52 55 2579 2000</span></a></li>
-      <li><a href="tel:+524423142148"><strong>Airport taxis</strong><span>Authorized line<br>442 314 2148</span></a></li>
       <li><a href="tel:089"><strong>089</strong><span>Anonymous report</span></a></li>
-    </ul>
-
-    <h3>Getting out of the airport</h3>
-    <ul>
-      <li>Easiest is the official taxi booth inside arrivals. You pay there up front, somewhere around MX$350–600, so go with whatever the booth says. If someone in the hall walks up offering a ride, just keep walking.</li>
-      <li>Uber and DiDi work too, but they pick up at a marked spot, not right at the doors, and since the airport's out in the middle of nowhere a car can take a bit. Hotel's about 35–50 min away.</li>
     </ul>
 
     <h3>Getting around</h3>
     <ul>
       <li>Uber or DiDi everywhere, don't flag taxis off the street. I'd skip the city buses, robberies on them went way up this year.</li>
+      <li>At the airport, Uber and DiDi pick up at a marked spot, not right at the doors, and since the airport's out in the middle of nowhere a car can take a bit. Hotel's about 35–50 min away.</li>
       <li>The PyME park is fine inside (guards, gated), but the bus stop out on the highway has no lights. Get a ride right to the gate both ways and wait inside for it.</li>
       <li>If you do a day trip somewhere like San Miguel, be back before dark. The State Dept says no driving between cities at night anywhere in Mexico.</li>
     </ul>
@@ -159,7 +156,6 @@ a { color: var(--on-accent); }
 
     <h3>Big picture</h3>
     <p>Querétaro is one of the safest cities in Mexico. The US rates the state Level 2, same as Mexico overall, and street robberies in the city dropped 37% in the first half of this year. The red areas are a couple of neighborhoods north of downtown where locals have been complaining about muggings.</p>
-    <p class="fine">I drew the zones by hand around the neighborhoods that keep showing up in 2025–26 local news. There's no official crime data at that level. Tap any shape to see where it came from.</p>
   </div>
 </section>
 
@@ -221,27 +217,27 @@ const AREAS = [
 ];
 
 const PLACES = [
-  { name: "Hotel Mirage", note: "Av. Luis Pasteur Sur 277, col. Mercurio. About a 15 min walk to the Centro, past the Alameda.", at: [20.5807687, -100.3832973] },
-  { name: "Parque Industrial PyME", note: "Carr. Estatal 431 Los Cues km 5.8, El Marqués. 20–30 min from the hotel. It's gated with guards, but the bus stop out on the road has no lights, so get dropped off and picked up at the gate.", at: [20.534886, -100.249126], far: true },
-  { name: "Airport (AIQ)", note: "Official taxi booth is inside arrivals. Uber/DiDi pick up at the marked zone, not the doors.", at: [20.6217, -100.1965], dim: true, far: true },
+  { name: "Hotel Mirage", cid: "2972934960775552284", note: "Av. Luis Pasteur Sur 277, col. Mercurio. About a 15 min walk to the Centro, past the Alameda.", at: [20.5807687, -100.3832973] },
+  { name: "Parque Industrial PyME", q: "Parque Industrial PyME, El Marqués, Querétaro", note: "Carr. Estatal 431 Los Cues km 5.8, El Marqués. 20–30 min from the hotel. It's gated with guards, but the bus stop out on the road has no lights, so get dropped off and picked up at the gate.", at: [20.534886, -100.249126], far: true },
+  { name: "Airport (AIQ)", q: "Aeropuerto Intercontinental de Querétaro", note: "Official taxi booth is inside arrivals. Uber/DiDi pick up at the marked zone, not the doors.", at: [20.6217, -100.1965], dim: true, far: true },
   // From her Google Maps list "QRO" (Alameda Hidalgo is drawn as an extra-care circle instead).
-  { name: "Cafele Universidad", note: "Espresso bar. Av. Universidad Ote 180, Centro.", at: [20.6007521, -100.3822587] },
-  { name: "V60 Coffee Lab", note: "Espresso bar. Andador Venustiano Carranza 6, Centro.", at: [20.5934481, -100.3886919] },
-  { name: "Café Palma", note: "Café. C. Venustiano Carranza 30, Centro.", at: [20.5932173, -100.3872199] },
-  { name: "Mono Café Fusión Oaxaca", note: "Breakfast. Av. Circunvalación 30, loc. 11, Jardines.", at: [20.5952385, -100.3811745] },
-  { name: "Teodorica", note: "Restaurant. C. 5 de Mayo 128, La Cruz.", at: [20.5948922, -100.384987] },
-  { name: "Tacos Los Güeros", note: "Tacos. Av. Belén 509, Lomas de San Pedrito.", warn: "Heads up, this one's inside the north red zone. Go during the day, Uber right to the door and back, and don't wander around the neighborhood.", at: [20.6481523, -100.4026641] },
-  { name: "Mucal Museum Calendar", note: "Museum. C. Francisco I. Madero 91, Centro.", at: [20.5911809, -100.3957934] },
-  { name: "Antojitos Tere", note: "Street food. C. Francisco I. Madero 98, Centro.", at: [20.5905283, -100.3980547] },
-  { name: "Mirador El Cimatario", note: "Lookout in El Cimatario National Park, south edge of the city.", warn: "It's up a remote park road. Go during the day, figure out your ride back before you go up since signal can be spotty, and don't do the trails alone.", at: [20.5301039, -100.359352] },
-  { name: "Mirador de los Arcos", note: "Aqueduct lookout. Ejército Republicano 47, La Pastora.", at: [20.5929512, -100.3801502] },
-  { name: "Jardín Zenea", note: "Main square. C. 16 de Septiembre, Centro.", at: [20.5930315, -100.3921082] },
-  { name: "Museo de la Ciudad", note: "Museum. C. Vicente Guerrero Nte 27, Centro.", at: [20.5929791, -100.3957811] },
-  { name: "Museo Regional de Querétaro", note: "Museum. Prol. Corregidora Sur 3, Centro.", at: [20.5925747, -100.3914309] },
-  { name: "Los Tacos de Basura", note: "Late-night tacos. Gonzalo Río Arronte 1, by the stadium, about 10 min walk from the hotel.", at: [20.5840055, -100.387422] },
-  { name: "Cerro de las Campanas", note: "Hilltop park and monument by the university.", at: [20.5925345, -100.409095] },
-  { name: "Acueducto", note: "The aqueduct arches. Calz. de los Arcos.", at: [20.5966383, -100.3724265] },
-  { name: "Estadio Olímpico", note: "Stadium, next to the Alameda.", at: [20.585186, -100.3870655] },
+  { name: "Cafele Universidad", cid: "4953367278025432781", note: "Espresso bar. Av. Universidad Ote 180, Centro.", at: [20.6007521, -100.3822587] },
+  { name: "V60 Coffee Lab", cid: "9599577561768533125", note: "Espresso bar. Andador Venustiano Carranza 6, Centro.", at: [20.5934481, -100.3886919] },
+  { name: "Café Palma", cid: "12348926805284954504", note: "Café. C. Venustiano Carranza 30, Centro.", at: [20.5932173, -100.3872199] },
+  { name: "Mono Café Fusión Oaxaca", cid: "11331043536601459182", note: "Breakfast. Av. Circunvalación 30, loc. 11, Jardines.", at: [20.5952385, -100.3811745] },
+  { name: "Teodorica", cid: "1328755866232425879", note: "Restaurant. C. 5 de Mayo 128, La Cruz.", at: [20.5948922, -100.384987] },
+  { name: "Tacos Los Güeros", cid: "1874685528405497287", note: "Tacos. Av. Belén 509, Lomas de San Pedrito.", warn: "Heads up, this one's inside the north red zone. Go during the day, Uber right to the door and back, and don't wander around the neighborhood.", at: [20.6481523, -100.4026641] },
+  { name: "Mucal Museum Calendar", cid: "15350900367043687675", note: "Museum. C. Francisco I. Madero 91, Centro.", at: [20.5911809, -100.3957934] },
+  { name: "Antojitos Tere", cid: "5093660066677914498", note: "Street food. C. Francisco I. Madero 98, Centro.", at: [20.5905283, -100.3980547] },
+  { name: "Mirador El Cimatario", cid: "7223870181485878175", note: "Lookout in El Cimatario National Park, south edge of the city.", warn: "It's up a remote park road. Go during the day, figure out your ride back before you go up since signal can be spotty, and don't do the trails alone.", at: [20.5301039, -100.359352] },
+  { name: "Mirador de los Arcos", cid: "16116972500358106848", note: "Aqueduct lookout. Ejército Republicano 47, La Pastora.", at: [20.5929512, -100.3801502] },
+  { name: "Jardín Zenea", cid: "12489511632108629890", note: "Main square. C. 16 de Septiembre, Centro.", at: [20.5930315, -100.3921082] },
+  { name: "Museo de la Ciudad", cid: "8459658489779627069", note: "Museum. C. Vicente Guerrero Nte 27, Centro.", at: [20.5929791, -100.3957811] },
+  { name: "Museo Regional de Querétaro", cid: "15285102787096510686", note: "Museum. Prol. Corregidora Sur 3, Centro.", at: [20.5925747, -100.3914309] },
+  { name: "Los Tacos de Basura", cid: "13353209224873491840", note: "Late-night tacos. Gonzalo Río Arronte 1, by the stadium, about 10 min walk from the hotel.", at: [20.5840055, -100.387422] },
+  { name: "Cerro de las Campanas", cid: "5491932645767092228", note: "Hilltop park and monument by the university.", at: [20.5925345, -100.409095] },
+  { name: "Acueducto", cid: "1299582253256548524", note: "The aqueduct arches. Calz. de los Arcos.", at: [20.5966383, -100.3724265] },
+  { name: "Estadio Olímpico", cid: "3345939991571029234", note: "Stadium, next to the Alameda.", at: [20.585186, -100.3870655] },
 ];
 </script>
 <script>
@@ -278,12 +274,16 @@ const order = { ok: 0, zone: 1, spot: 2 };
   shape.bindPopup(popup(a), POP).addTo(map);
 });
 
+// Saved places open by Google place id (cid); the rest by search.
+const gmaps = (p) => p.cid ? `https://maps.google.com/?cid=${p.cid}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}`;
+
 const pins = PLACES.map((p) =>
   L.marker(p.at, {
     icon: L.divIcon({ className: "", html: `<div class="pin${p.dim ? " dim" : ""}${p.warn ? " warn" : ""}"></div>`, iconSize: [16, 16] }),
     title: p.name, keyboard: true, zIndexOffset: 1000,
   })
-    .bindPopup(`<div class="pop mine${p.warn ? " warn" : ""}"><h2>${esc(p.name)}</h2><p>${esc(p.note)}</p>${p.warn ? `<p class="warning">${esc(p.warn)}</p>` : ""}</div>`, POP)
+    .bindPopup(`<div class="pop mine${p.warn ? " warn" : ""}"><h2>${esc(p.name)}</h2><p>${esc(p.note)}</p>${p.warn ? `<p class="warning">${esc(p.warn)}</p>` : ""}` +
+      `<a class="gmaps" href="${esc(gmaps(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div>`, POP)
     .addTo(map)
 );
 
@@ -303,6 +303,17 @@ map.on("locationfound", (e) => {
   locBtn.textContent = "My location";
 });
 map.on("locationerror", () => { locBtn.textContent = "Location's blocked, turn it on in settings"; });
+
+// Offline: sw.js saves the page and city map tiles; ask the browser not to evict them.
+const offline = document.querySelector(".offline");
+const say = (t) => { offline.hidden = false; offline.textContent = t; };
+navigator.serviceWorker.register("sw.js");
+navigator.storage.persist();
+if (navigator.serviceWorker.controller) say("Map saved for offline");
+navigator.serviceWorker.addEventListener("message", ({ data }) => {
+  if (data.total) say(`Saving map for offline… ${Math.round((100 * data.saved) / data.total)}%`);
+  if (data.ready) say("Map saved for offline");
+});
 
 const sheet = document.querySelector(".sheet");
 const toggle = document.querySelector(".sheet-toggle");
